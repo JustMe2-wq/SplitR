@@ -1,11 +1,15 @@
 import { defineSchema, defineTable } from 'convex/server'; 
-import { V } from 'convex/values';
+import { v } from 'convex/values';
 
 export default defineSchema({
     users: defineTable({
-        name: V.string(),
-        email: V.string(),
-        tokenIdentifier: V.string(),
-        imageUrl: V.optional(V.string())
-    }),
+        name: v.string(),
+        email: v.string(),
+        tokenIdentifier: v.string(),
+        imageUrl: v.optional(v.string())
+    })
+        .index('by_token', ['tokenIdentifier'])
+        .index('by_email', ['email'])
+        .searchIndex('search_name', {searchField: 'name'})
+        .searchIndex('search_email', {searchField: 'email'})
 });
